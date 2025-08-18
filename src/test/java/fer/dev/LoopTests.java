@@ -8,6 +8,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+
 public class LoopTests {
 
 @Test
@@ -42,8 +45,27 @@ public void testMultiplicationTableOfLargeNumber() {
 public void testToStringNotNull() {
     Loop table = new Loop();
     assertNotNull(table.toString());
-    assertTrue(table.toString().contains("Loop")); // opcional
+    assertTrue(table.toString().contains("Multiplico")); 
 }
+@Test
+    public void testMainPrintsTableOf5() {
+        // Redirigir System.out a un stream temporal
+        ByteArrayOutputStream outContent = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(outContent));
 
+        // Ejecutar el main
+        App.main(new String[]{});
+
+        // Restaurar System.out
+        System.setOut(System.out);
+
+        // Convertir salida a String
+        String output = outContent.toString();
+
+        // Verificar que contenga lo esperado
+        assertTrue(output.contains("Tabla del 5"));
+        assertTrue(output.contains("5"));
+        assertTrue(output.contains("50"));
+    }
 }
 

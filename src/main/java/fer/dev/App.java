@@ -23,7 +23,7 @@ public class App {
 
         int[] tablaDel5 = loop.getMultiplicationTable(5);
 
-        System.out.println("Tabla del <i>5</i>:");
+        System.out.println("Tabla del 5:");
         for (int valor : tablaDel5) {
             System.out.println(valor);
         }
